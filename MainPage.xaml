@@ -3,58 +3,109 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AppHotel.MainPage"
              NavigationPage.HasNavigationBar="False"
-             BackgroundColor="Black"> <VerticalStackLayout VerticalOptions="CenterAndExpand" Padding="10" Spacing="10">
+             BackgroundColor="Black">
+    
+    <Grid>
 
-        <Label 
-            Text="Cálculo da Diária"
-            FontFamily="Kalan" 
-            FontSize="50"
-            TextColor="White" HorizontalOptions="Center" />
+        <VerticalStackLayout VerticalOptions="Center" Padding="10" Spacing="10">
 
-        <Frame BackgroundColor="{StaticResource Gray900}">
-            <VerticalStackLayout>
-                <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*, Auto, Auto" RowSpacing="10" ColumnSpacing="10">
+            <Label 
+                Text="Cálculo da Diária"
+                FontFamily="Kalan" 
+                FontSize="50"
+                TextColor="White" 
+                HorizontalOptions="Center" />
+
+            <Frame BackgroundColor="{StaticResource Gray900}">
+                <VerticalStackLayout>
                     
-                    <Label Grid.Row="0" Grid.Column="0" Text="Adultos:" 
-                           VerticalOptions="Center" 
-                           FontSize="20" 
-                           TextColor="White" /> <Label Grid.Row="0" Grid.Column="1"
-                           BindingContext="{x:Reference stpAdultos}" 
-                           Text="{Binding Value}" 
-                           TextColor="White" VerticalOptions="Center" />
-                    <Stepper Grid.Row="0" Grid.Column="2" x:Name="stpAdultos" Minimum="0" Maximum="10" Increment="1" />
-
-                    <Label Grid.Row="1" Grid.Column="0" Text="Crianças:" 
-                           VerticalOptions="Center" 
-                           FontSize="20" 
-                           TextColor="White" /> <Label Grid.Row="1" Grid.Column="1"
-                           BindingContext="{x:Reference stpCriancas}" 
-                           Text="{Binding Value}" 
-                           TextColor="White" VerticalOptions="Center" />
-                    <Stepper Grid.Row="1" Grid.Column="2" x:Name="stpCriancas" Minimum="0" Maximum="10" Increment="1" />
-                </Grid>
-
-                <Label Text="Escolha sua Suíte:" Margin="0,10,0,0" FontSize="20" TextColor="White" /> <Picker x:Name="pckQuarto" Title="Selecione sua acomodação..." FontSize="20" TextColor="White" /> <Frame Margin="0,10,0,0" Padding="10" BackgroundColor="{StaticResource Gray900}">
-                    <VerticalStackLayout>
-                        <Label Text="Período da Estadia" FontAttributes="Bold" FontSize="20" TextColor="White" /> <HorizontalStackLayout Spacing="10" Margin="0,5,0,0">
-                            <Label Text="Check-in:" VerticalOptions="Center" FontSize="20" TextColor="White" /> <DatePicker x:Name="dtpckCheckin" Format="dd/MM/yyyy" TextColor="White" /> </HorizontalStackLayout>
-
-                        <HorizontalStackLayout Spacing="10" Margin="0,5,0,0">
-                            <Label Text="Check-out:" VerticalOptions="Center" FontSize="20" TextColor="White" /> <DatePicker x:Name="dtpckCheckout" Format="dd/MM/yyyy" TextColor="White" /> </HorizontalStackLayout>
+                    <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*, Auto, Auto" RowSpacing="10" ColumnSpacing="10">
                         
-                    </VerticalStackLayout>
-                </Frame>
+                        <Label Grid.Row="0" Grid.Column="0" Text="Adultos:" 
+                               VerticalOptions="Center" 
+                               FontSize="20" 
+                               TextColor="White" />
+                        <Label Grid.Row="0" Grid.Column="1"
+                               BindingContext="{x:Reference stpAdultos}" 
+                               Text="{Binding Value}" 
+                               TextColor="White" 
+                               VerticalOptions="Center" />
+                        <Stepper Grid.Row="0" Grid.Column="2" x:Name="stpAdultos" Minimum="0" Maximum="10" Increment="1" />
 
-                <Button 
-                    Text="Avançar" 
-                    x:Name="btnAvancar"
-                    Clicked="btnAvancar_Clicked" 
-                    Margin="0,10,0,0"
-                    FontSize="20" 
-                    FontAttributes="Bold" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="Crianças:" 
+                               VerticalOptions="Center" 
+                               FontSize="20" 
+                               TextColor="White" />
+                        <Label Grid.Row="1" Grid.Column="1"
+                               BindingContext="{x:Reference stpCriancas}" 
+                               Text="{Binding Value}" 
+                               TextColor="White" 
+                               VerticalOptions="Center" />
+                        <Stepper Grid.Row="1" Grid.Column="2" x:Name="stpCriancas" Minimum="0" Maximum="10" Increment="1" />
+                    </Grid>
+
+                    <Label Text="Escolha sua Suíte:" 
+                           Margin="0,10,0,0" 
+                           FontSize="20" 
+                           TextColor="White" />
                     
-            </VerticalStackLayout>
-        </Frame>
+                    <Frame BackgroundColor="#FF3B3838" 
+                           Padding="0" 
+                           BorderColor="Transparent" 
+                           HasShadow="False"
+                           CornerRadius="4">
+                        
+                        <Picker x:Name="pckQuarto" 
+                                Title="Selecione sua acomodação..." 
+                                FontSize="20" 
+                                TextColor="White"
+                                TitleColor="#FFC1BBBB" 
+                                ItemDisplayBinding="{Binding Descricao}"
+                                BackgroundColor="#00746D6D" />
+                    </Frame>
+                    <Frame Margin="0,10,0,0" Padding="10" BackgroundColor="{StaticResource Gray900}">
+                        <VerticalStackLayout>
+                            <Label Text="Período da Estadia" 
+                                   FontAttributes="Bold" 
+                                   FontSize="20" 
+                                   TextColor="White" />
+                            
+                            <HorizontalStackLayout Spacing="10" Margin="0,5,0,0">
+                                <Label Text="Check-in:" 
+                                       VerticalOptions="Center" 
+                                       FontSize="20" 
+                                       TextColor="White" />
+                                <DatePicker x:Name="dtpckCheckin" 
+                                            Format="dd/MM/yyyy" 
+                                            TextColor="White" />
+                            </HorizontalStackLayout>
 
-    </VerticalStackLayout>
+                            <HorizontalStackLayout Spacing="10" Margin="0,5,0,0">
+                                <Label Text="Check-out:" 
+                                       VerticalOptions="Center" 
+                                       FontSize="20" 
+                                       TextColor="White" />
+                                <DatePicker x:Name="dtpckCheckout" 
+                                            Format="dd/MM/yyyy" 
+                                            TextColor="White" />
+                            </HorizontalStackLayout>
+                            
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Button 
+                        Text="Avançar" 
+                        x:Name="btnAvancar"
+                        Clicked="btnAvancar_Clicked" 
+                        Margin="0,10,0,0"
+                        FontSize="20" 
+                        FontAttributes="Bold" />
+                        
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+        
+    </Grid>
+
 </ContentPage>

@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!-- 
+ESTE É O FICHEIRO 1 (O NOVO AppShell.xaml)
+Este ficheiro vai carregar a sua MainPage.
+-->
 <Shell
     x:Class="AppHotel.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:AppHotel"
     Shell.FlyoutBehavior="Disabled"
-    Title="AppHotel">
+    Shell.NavBarIsVisible="False">
 
+    <!-- Este "ShellContent" carrega a sua MainPage (a página de reserva) -->
     <ShellContent
-        Title="Home"
+        Title="AppHotel"
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 
 </Shell>
+

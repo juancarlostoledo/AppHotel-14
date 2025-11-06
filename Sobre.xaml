@@ -2,22 +2,57 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AppHotel.Sobre"
-             Title="Sobre"
-             BackgroundColor="Black"> <VerticalStackLayout Spacing="10" Padding="20" VerticalOptions="Center">
-        
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="Black">
+
+    <VerticalStackLayout VerticalOptions="CenterAndExpand" Padding="10" Spacing="10">
+
         <Label 
-            Text="Sobre o Desenvolvedor"
+            x:Name="lblNomeSuite"
+            Text="Nome da Suíte" 
+            FontFamily="Kalan" 
             FontSize="30"
-            FontAttributes="Bold"
-            HorizontalOptions="Center"
-            TextColor="White" /> <Label 
-            Text="Nome: Juan Carlos Toledo"
-            FontSize="22"
-            HorizontalOptions="Center"
-            TextColor="White" /> <Label 
-            Text="Ano: 2025"
-            FontSize="22"
-            HorizontalOptions="Center"
-            TextColor="White" /> </VerticalStackLayout>
-    
+            TextColor="White" HorizontalOptions="Center" />
+
+        <Frame BackgroundColor="{StaticResource Gray900}" Margin="10">
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="5">
+                    <Label Text="Adultos:" TextColor="White" FontSize="18" />
+                    <Label x:Name="lblAdultos" Text="0" TextColor="White" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+                
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="5">
+                    <Label Text="Crianças:" TextColor="White" FontSize="18" />
+                    <Label x:Name="lblCriancas" Text="0" TextColor="White" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Frame>
+
+        <Frame BackgroundColor="{StaticResource Gray900}" Margin="10">
+            <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*, *, *" RowSpacing="10" ColumnSpacing="5">
+                <Label Grid.Row="0" Grid.Column="0" Text="Check-in:" TextColor="White" FontSize="16" HorizontalOptions="Center" />
+                <Label Grid.Row="0" Grid.Column="1" Text="Check-out:" TextColor="White" FontSize="16" HorizontalOptions="Center" />
+                <Label Grid.Row="0" Grid.Column="2" Text="Estadia:" TextColor="White" FontSize="16" HorizontalOptions="Center" />
+                
+                <Label x:Name="lblCheckin" Grid.Row="1" Grid.Column="0" Text="dd/mm/aaaa" TextColor="White" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label x:Name="lblCheckout" Grid.Row="1" Grid.Column="1" Text="dd/mm/aaaa" TextColor="White" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label x:Name="lblEstadia" Grid.Row="1" Grid.Column="2" Text="0 dias" TextColor="White" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+            </Grid>
+        </Frame>
+
+        <Frame BackgroundColor="{StaticResource Gray900}" Margin="10">
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="5">
+                <Label Text="Valor Total:" TextColor="White" FontSize="18" HorizontalOptions="Center" />
+                <Label x:Name="lblValorTotal" Text="R$ 0,00" TextColor="Green" FontSize="30" FontAttributes="Bold" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button 
+            Text="Voltar" 
+            Clicked="Button_Clicked" 
+            Margin="0,10,0,0"
+            FontSize="20" 
+            FontAttributes="Bold" />
+            
+    </VerticalStackLayout>
 </ContentPage>
